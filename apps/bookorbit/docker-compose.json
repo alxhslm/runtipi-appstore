@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "bookorbit",
+      "image": "ghcr.io/bookorbit/bookorbit:3.10.0",
+      "isMain": true,
+      "internalPort": 3000,
+      "dependsOn": {
+        "bookorbit-db": {
+          "condition": "service_healthy"
+        }
+      },
+      "volumes": [
+        {
+          "hostPath": "${BOOKS_HOST_PATH}",
+          "containerPath": "/books"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/app",
+          "containerPath": "/data"
+        }
+      ],
+      "environment": [
+        { "key": "NODE_ENV", "value": "production" },
+        { "key": "PORT", "value": "3000" },
+        { "key": "POSTGRES_HOST", "value": "bookorbit-db" },
+        { "key": "POSTGRES_PORT", "value": "5432" },
+        { "key": "POSTGRES_USER", "value": "bookorbit" },
+        { "key": "POSTGRES_PASSWORD", "value": "${BOOKORBIT_DB_PASSWORD}" },
+        { "key": "POSTGRES_DB", "value": "bookorbit" },
+        { "key": "JWT_SECRET", "value": "${BOOKORBIT_JWT_SECRET}" },
+        { "key": "SETUP_BOOTSTRAP_TOKEN", "value": "${BOOKORBIT_SETUP_BOOTSTRAP_TOKEN}" },
+        { "key": "EMAIL_ENCRYPTION_KEY", "value": "${BOOKORBIT_EMAIL_ENCRYPTION_KEY}" },
+        { "key": "BOOK_REQUEST_ENCRYPTION_KEY", "value": "${BOOKORBIT_BOOK_REQUEST_ENCRYPTION_KEY}" },
+        { "key": "AI_ENCRYPTION_KEY", "value": "${BOOKORBIT_AI_ENCRYPTION_KEY}" },
+        { "key": "MIGRATION_ENCRYPTION_KEY", "value": "${BOOKORBIT_MIGRATION_ENCRYPTION_KEY}" },
+        { "key": "APP_URL", "value": "${APP_PROTOCOL}://${APP_DOMAIN}" },
+        { "key": "CLIENT_URL", "value": "${APP_PROTOCOL}://${APP_DOMAIN}" },
+        { "key": "TZ", "value": "${TZ}" },
+        { "key": "PUID", "value": "${PUID}" },
+        { "key": "PGID", "value": "${PGID}" },
+        { "key": "NODE_MAX_OLD_SPACE_SIZE", "value": "${NODE_MAX_OLD_SPACE_SIZE}" },
+        { "key": "LIBRARY_BROWSE_ROOT", "value": "${LIBRARY_BROWSE_ROOT}" },
+        { "key": "DISABLE_LOCAL_AUTH", "value": "${DISABLE_LOCAL_AUTH}" }
+      ],
+      "capDrop": ["ALL"],
+      "capAdd": ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"],
+      "securityOpt": ["no-new-privileges:true"],
+      "stopGracePeriod": "30s"
+    },
+    {
+      "name": "bookorbit-db",
+      "image": "pgvector/pgvector:pg18",
+      "environment": [
+        { "key": "POSTGRES_USER", "value": "bookorbit" },
+        { "key": "POSTGRES_PASSWORD", "value": "${BOOKORBIT_DB_PASSWORD}" },
+        { "key": "POSTGRES_DB", "value": "bookorbit" },
+        { "key": "PGDATA", "value": "/var/lib/postgresql/data/pgdata" }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U bookorbit -d bookorbit",
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 10,
+        "startPeriod": "20s"
+      }
+    }
+  ]
+}

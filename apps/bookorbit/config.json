@@ -1,0 +1,113 @@
+{
+  "name": "BookOrbit",
+  "id": "bookorbit",
+  "available": true,
+  "port": 3000,
+  "short_desc": "Self-hosted digital library and reading platform for ebooks, audiobooks, comics, and PDFs",
+  "author": "BookOrbit",
+  "categories": ["books", "media"],
+  "description": "BookOrbit is an open-source, self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics with built-in readers, Kobo/KOReader sync, OPDS, and multi-user support.",
+  "tipi_version": 1,
+  "version": "3.10.0",
+  "updated_at": 1795884431000,
+  "source": "https://github.com/bookorbit/bookorbit",
+  "website": "https://bookorbit.app",
+  "exposable": true,
+  "supported_architectures": ["arm64", "amd64"],
+  "dynamic_config": true,
+  "form_fields": [
+    {
+      "env_variable": "BOOKS_HOST_PATH",
+      "type": "text",
+      "label": "Books Library Host Path",
+      "hint": "Absolute path on the host to your books folder (mounted at /books in BookOrbit).",
+      "default": "/mnt/storage_bulk/media/books",
+      "required": true
+    },
+    {
+      "env_variable": "PUID",
+      "type": "number",
+      "label": "Owner UID (PUID)",
+      "hint": "User ID that owns the books folder on the host.",
+      "default": 1000
+    },
+    {
+      "env_variable": "PGID",
+      "type": "number",
+      "label": "Owner GID (PGID)",
+      "hint": "Group ID that owns the books folder on the host.",
+      "default": 1000
+    },
+    {
+      "env_variable": "LIBRARY_BROWSE_ROOT",
+      "type": "text",
+      "label": "Library Browse Root",
+      "hint": "Top folder shown in the library creation picker (e.g. /books). Leave blank for /.",
+      "default": "/books"
+    },
+    {
+      "env_variable": "NODE_MAX_OLD_SPACE_SIZE",
+      "type": "number",
+      "label": "Node.js Max Heap Size (MB)",
+      "hint": "JavaScript heap limit in MB. Increase for very large libraries (250K+ books).",
+      "default": 2048
+    },
+    {
+      "env_variable": "DISABLE_LOCAL_AUTH",
+      "type": "boolean",
+      "label": "Disable Local Password Login",
+      "hint": "Only enable after linking an active admin account to an OIDC provider.",
+      "default": false
+    },
+    {
+      "env_variable": "BOOKORBIT_DB_PASSWORD",
+      "type": "random",
+      "label": "Database Password",
+      "min": 32,
+      "encoding": "hex"
+    },
+    {
+      "env_variable": "BOOKORBIT_JWT_SECRET",
+      "type": "random",
+      "label": "JWT Secret",
+      "min": 64,
+      "encoding": "hex"
+    },
+    {
+      "env_variable": "BOOKORBIT_SETUP_BOOTSTRAP_TOKEN",
+      "type": "random",
+      "label": "Setup Bootstrap Token",
+      "hint": "Used for initial /auth/setup bootstrap if needed.",
+      "min": 64,
+      "encoding": "hex"
+    },
+    {
+      "env_variable": "BOOKORBIT_EMAIL_ENCRYPTION_KEY",
+      "type": "random",
+      "label": "Email Encryption Key",
+      "min": 64,
+      "encoding": "hex"
+    },
+    {
+      "env_variable": "BOOKORBIT_BOOK_REQUEST_ENCRYPTION_KEY",
+      "type": "random",
+      "label": "Book Request Encryption Key",
+      "min": 64,
+      "encoding": "hex"
+    },
+    {
+      "env_variable": "BOOKORBIT_AI_ENCRYPTION_KEY",
+      "type": "random",
+      "label": "AI Provider Encryption Key",
+      "min": 64,
+      "encoding": "hex"
+    },
+    {
+      "env_variable": "BOOKORBIT_MIGRATION_ENCRYPTION_KEY",
+      "type": "random",
+      "label": "Migration Encryption Key",
+      "min": 64,
+      "encoding": "hex"
+    }
+  ]
+}
