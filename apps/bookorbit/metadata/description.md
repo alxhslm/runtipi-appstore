@@ -11,6 +11,6 @@
 
 ## Configuration
 
-- **Books Library Host Path:** Set to the host directory containing your books (default: `/mnt/storage_bulk/media/books`), mounted at `/books` inside the container.
+- **Books Library Host Path:** Set to the host directory containing your books (e.g. `/mnt/books`), mounted at `/books` inside the container.
 - **PUID / PGID:** Set to match the owner UID/GID of your books directory on the host (default: `1000` / `1000`).
 - **Library Browse Root:** Defaults to `/books` so the library creation picker starts at your mounted books folder.
