@@ -19,6 +19,10 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/app",
           "containerPath": "/data"
+        },
+        {
+          "hostPath": "${ROOT_FOLDER_HOST}/media/torrents",
+          "containerPath": "/downloads"
         }
       ],
       "environment": [
