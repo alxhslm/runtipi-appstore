@@ -5,15 +5,21 @@
   "port": 3000,
   "short_desc": "Self-hosted digital library and reading platform for ebooks, audiobooks, comics, and PDFs",
   "author": "BookOrbit",
-  "categories": ["books", "media"],
+  "categories": [
+    "books",
+    "media"
+  ],
   "description": "BookOrbit is an open-source, self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics with built-in readers, Kobo/KOReader sync, OPDS, and multi-user support.",
-  "tipi_version": 3,
-  "version": "3.10.2",
-  "updated_at": 1795949650000,
+  "tipi_version": 4,
+  "version": "3.12.0",
+  "updated_at": 1796517501389,
   "source": "https://github.com/bookorbit/bookorbit",
   "website": "https://bookorbit.app",
   "exposable": true,
-  "supported_architectures": ["arm64", "amd64"],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
   "dynamic_config": true,
   "form_fields": [
     {
