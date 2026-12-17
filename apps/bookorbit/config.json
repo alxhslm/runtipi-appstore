@@ -10,9 +10,9 @@
     "media"
   ],
   "description": "BookOrbit is an open-source, self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics with built-in readers, Kobo/KOReader sync, OPDS, and multi-user support.",
-  "tipi_version": 4,
-  "version": "3.12.0",
-  "updated_at": 1796517501389,
+  "tipi_version": 5,
+  "version": "3.13.0",
+  "updated_at": 1797539045917,
   "source": "https://github.com/bookorbit/bookorbit",
   "website": "https://bookorbit.app",
   "exposable": true,
